@@ -172,8 +172,8 @@ ScrollTrigger.create({
     // canvas circle-wipe reveal
     const wipe = Math.min(1, Math.max(0, (p - 0.01) / 0.06));
     const radius = wipe * 78;
-    // fade canvas out as the experience ends, before normal content
-    const fadeOut = p > 0.9 ? Math.max(0, 1 - (p - 0.9) / 0.1) : 1;
+    // keep video visible behind the info until the very end, then hand off to page content
+    const fadeOut = p > 0.97 ? Math.max(0, 1 - (p - 0.97) / 0.03) : 1;
     canvasWrap.style.clipPath = `circle(${radius}% at 50% 50%)`;
     canvasWrap.style.opacity = fadeOut;
   },
@@ -195,7 +195,7 @@ function setupSectionAnimation(section) {
   const enter = parseFloat(section.dataset.enter) / 100;
   const leave = parseFloat(section.dataset.leave) / 100;
   const children = section.querySelectorAll(
-    ".section-label, .section-heading, .section-body, .btn, .stat"
+    ".section-label, .section-heading, .section-body, .feat-price, .mini-item, .hero-actions, .btn, .stat"
   );
 
   const tl = gsap.timeline({ paused: true });

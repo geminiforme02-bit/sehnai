@@ -43,20 +43,20 @@
   <!-- 3. HERO (standalone 100vh) -->
   <section class="hero-standalone" id="hero">
     <div class="hero-content align-left">
-      <span class="section-label">National Highway · Mukerian, Punjab</span>
+      <span class="section-label">National Highway · Mukerian, Punjab · Since 1998</span>
       <h1 class="hero-heading">
-        <span>The</span> <span>Whistle</span> <span>of</span><br />
-        <span class="accent">Home-Cooked</span><br />
-        <span>Punjab.</span>
+        <span>The</span> <span>Sound</span><br />
+        <span>of</span> <span class="accent">Something</span><br />
+        <span class="accent">Delicious.</span>
       </h1>
-      <p class="hero-tagline">Slow-simmered dal, smoky tandoor and the warm clatter of a family kitchen — served along the highway since 1998.</p>
+      <p class="hero-tagline">That whistle means lunch is ready. Slow-cooked dal, smoky tandoor and butter chicken worth pulling off the highway for — at Hotel Shahnai, Mukerian.</p>
       <div class="hero-actions">
-        <a href="#menu" class="btn btn-primary">Explore the Menu</a>
+        <a href="#menu" class="btn btn-primary">See the Menu</a>
         <a href="#booking" class="btn btn-ghost">Book a Table</a>
       </div>
     </div>
     <div class="scroll-indicator">
-      <span>Scroll &amp; watch it cook</span>
+      <span>Scroll — the kitchen's on</span>
       <div class="scroll-arrow"></div>
     </div>
     <!-- floating 3D food icons -->
@@ -82,39 +82,59 @@
     <div class="marquee-text">Dal Makhani · Butter Chicken · Tandoori Naan · Shahi Paneer · Chicken Biryani · Malai Kofta · </div>
   </div>
 
-  <!-- 7. SCROLL EXPERIENCE CONTAINER -->
+  <!-- 7. SCROLL EXPERIENCE CONTAINER
+       Video plays behind; menu + about info sits on top, back-to-back. -->
   <div id="scroll-container">
 
+    <!-- INTRO -->
     <section class="scroll-section section-content align-left"
-             data-enter="9" data-leave="25" data-animation="slide-left">
+             data-enter="5" data-leave="20" data-animation="slide-left">
       <div class="section-inner">
         <span class="section-label">001 / The Whistle</span>
-        <h2 class="section-heading">Every meal begins with a whistle.</h2>
-        <p class="section-body">In a Punjabi kitchen, the cooker's whistle is a promise — that something is being made slowly, with patience and ghee and time. That same sound rings out of our kitchen all day long.</p>
+        <h2 class="section-heading">Good food can't be rushed.</h2>
+        <p class="section-body">In our kitchen the cooker never stops singing. Dal, chole, nihari — every pot gets the hours it needs. You taste it in the very first bite.</p>
       </div>
     </section>
 
+    <!-- MENU OVER VIDEO #1 — Non-veg signatures -->
     <section class="scroll-section section-content align-right"
-             data-enter="27" data-leave="43" data-animation="slide-right">
+             data-enter="21" data-leave="38" data-animation="slide-right">
       <div class="section-inner">
-        <span class="section-label">002 / Slow Cooked</span>
-        <h2 class="section-heading">Dal Makhani, simmered overnight.</h2>
-        <p class="section-body">Black lentils held on a low flame for hours, finished with butter and fresh cream. No shortcuts, no powders — just the deep, smoky comfort of food cooked the way it should be.</p>
+        <span class="section-label">002 / On the Menu · Non-Veg</span>
+        <div class="feat">
+          <h2 class="section-heading feat-name">Butter Chicken</h2>
+          <p class="section-body feat-desc">Our most-loved plate — tandoori chicken folded into a slow, buttery tomato gravy. The reason people drive out of their way.</p>
+          <span class="feat-price">₹340</span>
+        </div>
+        <ul class="mini-list">
+          <li class="mini-item"><span>Kadhai Chicken</span><span class="price">₹330</span></li>
+          <li class="mini-item"><span>Chicken Biryani</span><span class="price">₹260</span></li>
+          <li class="mini-item"><span>Mutton Rogan Josh</span><span class="price">₹420</span></li>
+        </ul>
       </div>
     </section>
 
+    <!-- MENU OVER VIDEO #2 — Veg & tandoor -->
     <section class="scroll-section section-content align-left"
-             data-enter="45" data-leave="59" data-animation="scale-up">
+             data-enter="39" data-leave="56" data-animation="scale-up">
       <div class="section-inner">
-        <span class="section-label">003 / From the Tandoor</span>
-        <h2 class="section-heading">Fire, smoke &amp; fresh naan.</h2>
-        <p class="section-body">Our clay tandoor runs hot from noon till midnight — blistering butter chicken, charring tikka and pulling out naan so soft it folds in your hand.</p>
+        <span class="section-label">003 / On the Menu · Veg &amp; Tandoor</span>
+        <div class="feat">
+          <h2 class="section-heading feat-name">Malai Kofta</h2>
+          <p class="section-body feat-desc">Soft paneer dumplings in a silky cashew-cream gravy — straight from the pot, mopped up with naan hot off the tandoor.</p>
+          <span class="feat-price">₹240</span>
+        </div>
+        <ul class="mini-list">
+          <li class="mini-item"><span>Shahi Paneer</span><span class="price">₹250</span></li>
+          <li class="mini-item"><span>Dal Makhani</span><span class="price">₹190</span></li>
+          <li class="mini-item"><span>Butter Naan</span><span class="price">₹45</span></li>
+        </ul>
       </div>
     </section>
 
     <!-- STATS (dark overlay) -->
     <section class="scroll-section section-stats"
-             data-enter="61" data-leave="79" data-animation="stagger-up">
+             data-enter="57" data-leave="74" data-animation="stagger-up">
       <div class="stats-grid">
         <div class="stat">
           <span class="stat-number" data-value="25" data-decimals="0">0</span>
@@ -139,14 +159,27 @@
       </div>
     </section>
 
-    <!-- PERSISTING CALL -->
+    <!-- ABOUT OVER VIDEO -->
     <section class="scroll-section section-content align-right"
-             data-enter="82" data-leave="100" data-animation="clip-reveal" data-persist="true">
+             data-enter="75" data-leave="88" data-animation="slide-right">
       <div class="section-inner">
-        <span class="section-label">004 / Pull Up a Chair</span>
-        <h2 class="section-heading">Taste the tradition.</h2>
-        <p class="section-body">Whether it's a quick highway stop or a full family celebration, a warm table is waiting at Hotel Shahnai.</p>
-        <a href="#menu" class="btn btn-primary">See the full menu</a>
+        <span class="section-label">004 / Our Table</span>
+        <h2 class="section-heading">A family table since 1998.</h2>
+        <p class="section-body">What started as a small highway dhaba grew into the family restaurant locals trust for big plates, clean rooms and a warm welcome — birthdays, road trips and everything between.</p>
+      </div>
+    </section>
+
+    <!-- PERSISTING CALL -->
+    <section class="scroll-section section-content align-left"
+             data-enter="89" data-leave="100" data-animation="clip-reveal" data-persist="true">
+      <div class="section-inner">
+        <span class="section-label">005 / Pull Up a Chair</span>
+        <h2 class="section-heading">Hungry yet?</h2>
+        <p class="section-body">A warm table is waiting — whether it's a quick highway stop or a full family celebration.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">See the full menu</a>
+          <a href="#booking" class="btn btn-ghost">Book a table</a>
+        </div>
       </div>
     </section>
 

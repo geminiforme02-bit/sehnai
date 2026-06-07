@@ -74,22 +74,17 @@
     <canvas id="canvas"></canvas>
   </div>
 
-  <!-- 5. DARK OVERLAY -->
-  <div id="dark-overlay"></div>
-
   <!-- 6. MARQUEE -->
   <div class="marquee-wrap" data-scroll-speed="-22">
     <div class="marquee-text">Dal Makhani · Butter Chicken · Tandoori Naan · Shahi Paneer · Chicken Biryani · Malai Kofta · </div>
   </div>
 
-  <!-- 7. SCROLL EXPERIENCE CONTAINER
-       Video plays behind; menu + about info sits on top, back-to-back. -->
-  <div id="scroll-container">
+  <!-- 7. EXPERIENCE — cooker video stays fixed BEHIND; info panels scroll in FRONT -->
+  <div id="experience">
 
     <!-- INTRO -->
-    <section class="scroll-section section-content align-left"
-             data-enter="5" data-leave="20" data-animation="slide-left">
-      <div class="section-inner">
+    <section class="exp-panel align-left">
+      <div class="panel-card reveal-card">
         <span class="section-label">001 / The Whistle</span>
         <h2 class="section-heading">Good food can't be rushed.</h2>
         <p class="section-body">In our kitchen the cooker never stops singing. Dal, chole, nihari — every pot gets the hours it needs. You taste it in the very first bite.</p>
@@ -97,15 +92,12 @@
     </section>
 
     <!-- MENU OVER VIDEO #1 — Non-veg signatures -->
-    <section class="scroll-section section-content align-right"
-             data-enter="21" data-leave="38" data-animation="slide-right">
-      <div class="section-inner">
+    <section class="exp-panel align-right">
+      <div class="panel-card reveal-card">
         <span class="section-label">002 / On the Menu · Non-Veg</span>
-        <div class="feat">
-          <h2 class="section-heading feat-name">Butter Chicken</h2>
-          <p class="section-body feat-desc">Our most-loved plate — tandoori chicken folded into a slow, buttery tomato gravy. The reason people drive out of their way.</p>
-          <span class="feat-price">₹340</span>
-        </div>
+        <h2 class="section-heading feat-name">Butter Chicken</h2>
+        <p class="section-body feat-desc">Our most-loved plate — tandoori chicken folded into a slow, buttery tomato gravy. The reason people drive out of their way.</p>
+        <span class="feat-price">₹340</span>
         <ul class="mini-list">
           <li class="mini-item"><span>Kadhai Chicken</span><span class="price">₹330</span></li>
           <li class="mini-item"><span>Chicken Biryani</span><span class="price">₹260</span></li>
@@ -115,15 +107,12 @@
     </section>
 
     <!-- MENU OVER VIDEO #2 — Veg & tandoor -->
-    <section class="scroll-section section-content align-left"
-             data-enter="39" data-leave="56" data-animation="scale-up">
-      <div class="section-inner">
+    <section class="exp-panel align-left">
+      <div class="panel-card reveal-card">
         <span class="section-label">003 / On the Menu · Veg &amp; Tandoor</span>
-        <div class="feat">
-          <h2 class="section-heading feat-name">Malai Kofta</h2>
-          <p class="section-body feat-desc">Soft paneer dumplings in a silky cashew-cream gravy — straight from the pot, mopped up with naan hot off the tandoor.</p>
-          <span class="feat-price">₹240</span>
-        </div>
+        <h2 class="section-heading feat-name">Malai Kofta</h2>
+        <p class="section-body feat-desc">Soft paneer dumplings in a silky cashew-cream gravy — straight from the pot, mopped up with naan hot off the tandoor.</p>
+        <span class="feat-price">₹240</span>
         <ul class="mini-list">
           <li class="mini-item"><span>Shahi Paneer</span><span class="price">₹250</span></li>
           <li class="mini-item"><span>Dal Makhani</span><span class="price">₹190</span></li>
@@ -132,47 +121,46 @@
       </div>
     </section>
 
-    <!-- STATS (dark overlay) -->
-    <section class="scroll-section section-stats"
-             data-enter="57" data-leave="74" data-animation="stagger-up">
-      <div class="stats-grid">
-        <div class="stat">
-          <span class="stat-number" data-value="25" data-decimals="0">0</span>
-          <span class="stat-suffix">+</span>
-          <span class="stat-label">Years on the highway</span>
-        </div>
-        <div class="stat">
-          <span class="stat-number" data-value="120" data-decimals="0">0</span>
-          <span class="stat-suffix">+</span>
-          <span class="stat-label">Dishes on the menu</span>
-        </div>
-        <div class="stat">
-          <span class="stat-number" data-value="300" data-decimals="0">0</span>
-          <span class="stat-suffix">+</span>
-          <span class="stat-label">Google reviews</span>
-        </div>
-        <div class="stat">
-          <span class="stat-number" data-value="50" data-decimals="0">0</span>
-          <span class="stat-suffix">k+</span>
-          <span class="stat-label">Plates served</span>
+    <!-- STATS -->
+    <section class="exp-panel align-center">
+      <div class="panel-card panel-card--dark reveal-card">
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-number" data-value="25" data-decimals="0">0</span>
+            <span class="stat-suffix">+</span>
+            <span class="stat-label">Years on the highway</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-value="120" data-decimals="0">0</span>
+            <span class="stat-suffix">+</span>
+            <span class="stat-label">Dishes on the menu</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-value="300" data-decimals="0">0</span>
+            <span class="stat-suffix">+</span>
+            <span class="stat-label">Google reviews</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-value="50" data-decimals="0">0</span>
+            <span class="stat-suffix">k+</span>
+            <span class="stat-label">Plates served</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ABOUT OVER VIDEO -->
-    <section class="scroll-section section-content align-right"
-             data-enter="75" data-leave="88" data-animation="slide-right">
-      <div class="section-inner">
+    <section class="exp-panel align-right">
+      <div class="panel-card reveal-card">
         <span class="section-label">004 / Our Table</span>
         <h2 class="section-heading">A family table since 1998.</h2>
         <p class="section-body">What started as a small highway dhaba grew into the family restaurant locals trust for big plates, clean rooms and a warm welcome — birthdays, road trips and everything between.</p>
       </div>
     </section>
 
-    <!-- PERSISTING CALL -->
-    <section class="scroll-section section-content align-left"
-             data-enter="89" data-leave="100" data-animation="clip-reveal" data-persist="true">
-      <div class="section-inner">
+    <!-- CTA -->
+    <section class="exp-panel align-center">
+      <div class="panel-card reveal-card">
         <span class="section-label">005 / Pull Up a Chair</span>
         <h2 class="section-heading">Hungry yet?</h2>
         <p class="section-body">A warm table is waiting — whether it's a quick highway stop or a full family celebration.</p>

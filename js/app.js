@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 /* ----- Config ----- */
 const FRAME_COUNT = 240;
 const FRAME_PATH = (i) => `frames/frame_${String(i + 1).padStart(4, "0")}.webp`;
-const FRAME_SPEED = 2.0;     // product animation completes ~50% scroll
+const FRAME_SPEED = 1.5;     // cooker reaches full whistle ~65% through the experience
 const IMAGE_SCALE = 0.86;    // padded cover
 const WHATSAPP_NUMBER = "918146748311"; // Hotel Shahnai — confirm before launch
 
@@ -16,7 +16,7 @@ const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d", { alpha: false });
 const canvasWrap = document.querySelector(".canvas-wrap");
 const heroSection = document.getElementById("hero");
-const scrollContainer = document.getElementById("scroll-container");
+const experience = document.getElementById("experience");
 const loader = document.getElementById("loader");
 const barFill = document.getElementById("loader-bar-fill");
 const percentEl = document.getElementById("loader-percent");
@@ -135,200 +135,108 @@ async function preload() {
 function finishLoad() {
   resizeCanvas();
   loader.classList.add("hidden");
+  initExperience();
   ScrollTrigger.refresh();
-  initSectionAnimations();
 }
 
 /* ===========================================================
-   4. FRAME ↔ SCROLL BINDING
+   4. EXPERIENCE — video fixed behind, panels scroll in front
    =========================================================== */
-ScrollTrigger.create({
-  trigger: scrollContainer,
-  start: "top top",
-  end: "bottom bottom",
-  scrub: true,
-  onUpdate: (self) => {
-    const accel = Math.min(self.progress * FRAME_SPEED, 1);
-    const index = Math.min(Math.floor(accel * FRAME_COUNT), FRAME_COUNT - 1);
-    if (index !== currentFrame) {
-      currentFrame = index;
-      requestAnimationFrame(() => drawFrame(currentFrame));
-    }
-  },
-});
+function initExperience() {
 
-/* ===========================================================
-   5. HERO CIRCLE-WIPE REVEAL + canvas fade-out near end
-   =========================================================== */
-ScrollTrigger.create({
-  trigger: scrollContainer,
-  start: "top top",
-  end: "bottom bottom",
-  scrub: true,
-  onUpdate: (self) => {
-    const p = self.progress;
-    // hero fades out as scroll begins
-    heroSection.style.opacity = Math.max(0, 1 - p * 16);
-    // canvas circle-wipe reveal
-    const wipe = Math.min(1, Math.max(0, (p - 0.01) / 0.06));
-    const radius = wipe * 78;
-    // keep video visible behind the info until the very end, then hand off to page content
-    const fadeOut = p > 0.97 ? Math.max(0, 1 - (p - 0.97) / 0.03) : 1;
-    canvasWrap.style.clipPath = `circle(${radius}% at 50% 50%)`;
-    canvasWrap.style.opacity = fadeOut;
-  },
-});
-
-/* ===========================================================
-   6. SECTION ANIMATIONS
-   =========================================================== */
-function initSectionAnimations() {
-  document.querySelectorAll(".scroll-section").forEach(setupSectionAnimation);
-  initDarkOverlay(0.6, 0.8);
-  initMarquee();
-  initCounters();
-}
-
-function setupSectionAnimation(section) {
-  const type = section.dataset.animation;
-  const persist = section.dataset.persist === "true";
-  const enter = parseFloat(section.dataset.enter) / 100;
-  const leave = parseFloat(section.dataset.leave) / 100;
-  const children = section.querySelectorAll(
-    ".section-label, .section-heading, .section-body, .feat-price, .mini-item, .hero-actions, .btn, .stat"
-  );
-
-  const tl = gsap.timeline({ paused: true });
-  switch (type) {
-    case "fade-up":
-      tl.from(children, { y: 50, opacity: 0, stagger: 0.12, duration: 0.9, ease: "power3.out" }); break;
-    case "slide-left":
-      tl.from(children, { x: -90, opacity: 0, stagger: 0.14, duration: 0.9, ease: "power3.out" }); break;
-    case "slide-right":
-      tl.from(children, { x: 90, opacity: 0, stagger: 0.14, duration: 0.9, ease: "power3.out" }); break;
-    case "scale-up":
-      tl.from(children, { scale: 0.85, opacity: 0, stagger: 0.12, duration: 1.0, ease: "power2.out" }); break;
-    case "rotate-in":
-      tl.from(children, { y: 40, rotation: 3, opacity: 0, stagger: 0.1, duration: 0.9, ease: "power3.out" }); break;
-    case "stagger-up":
-      tl.from(children, { y: 60, opacity: 0, stagger: 0.15, duration: 0.8, ease: "power3.out" }); break;
-    case "clip-reveal":
-      tl.from(children, { clipPath: "inset(100% 0 0 0)", opacity: 0, stagger: 0.15, duration: 1.2, ease: "power4.inOut" }); break;
-    default:
-      tl.from(children, { y: 50, opacity: 0, stagger: 0.12, duration: 0.9, ease: "power3.out" });
-  }
-
-  // initial hidden state
-  gsap.set(section, { autoAlpha: 0 });
-  let played = false;
-
+  /* 4a. Frame ↔ scroll binding (driven by the experience block) */
   ScrollTrigger.create({
-    trigger: scrollContainer,
+    trigger: experience,
     start: "top top",
     end: "bottom bottom",
     scrub: true,
     onUpdate: (self) => {
-      const p = self.progress;
-      const inRange = p >= enter && p <= leave;
-      if (inRange || (persist && p > leave)) {
-        gsap.set(section, { autoAlpha: 1 });
-        if (!played) { tl.play(); played = true; }
-      } else {
-        if (!persist) {
-          gsap.set(section, { autoAlpha: 0 });
-          if (played) { tl.progress(0).pause(); played = false; }
-        }
+      const accel = Math.min(self.progress * FRAME_SPEED, 1);
+      const index = Math.min(Math.floor(accel * FRAME_COUNT), FRAME_COUNT - 1);
+      if (index !== currentFrame) {
+        currentFrame = index;
+        requestAnimationFrame(() => drawFrame(currentFrame));
       }
     },
   });
-}
 
-/* ----- Dark overlay (for stats) ----- */
-function initDarkOverlay(enter, leave) {
-  const overlay = document.getElementById("dark-overlay");
-  const fade = 0.04;
+  /* 4b. Hero fade + circle-wipe reveal of the video as the hero scrolls away */
   ScrollTrigger.create({
-    trigger: scrollContainer,
+    trigger: heroSection,
     start: "top top",
-    end: "bottom bottom",
+    end: "bottom top",
     scrub: true,
     onUpdate: (self) => {
       const p = self.progress;
-      let opacity = 0;
-      if (p >= enter - fade && p <= enter) opacity = (p - (enter - fade)) / fade;
-      else if (p > enter && p < leave) opacity = 0.9;
-      else if (p >= leave && p <= leave + fade) opacity = 0.9 * (1 - (p - leave) / fade);
-      overlay.style.opacity = opacity * (canvasWrap.style.opacity === "" ? 1 : parseFloat(canvasWrap.style.opacity || 1));
+      heroSection.style.opacity = Math.max(0, 1 - p * 1.4);
+      const radius = Math.min(85, p * 130); // fully revealed before hero leaves
+      canvasWrap.style.clipPath = `circle(${radius}% at 50% 50%)`;
     },
   });
-}
+  // keep canvas fully revealed once the hero is gone
+  ScrollTrigger.create({
+    trigger: heroSection,
+    start: "bottom top",
+    onEnter: () => { canvasWrap.style.clipPath = "circle(85% at 50% 50%)"; },
+    onLeaveBack: () => {},
+  });
 
-/* ----- Marquee ----- */
-function initMarquee() {
+  /* 4c. Fade the video out as the experience hands off to page content */
+  ScrollTrigger.create({
+    trigger: experience,
+    start: "bottom 85%",
+    end: "bottom 35%",
+    scrub: true,
+    onUpdate: (self) => { canvasWrap.style.opacity = 1 - self.progress; },
+  });
+
+  /* 4d. Panel cards reveal as they enter (robust, normal-flow) */
+  document.querySelectorAll(".reveal-card").forEach((card) => {
+    ScrollTrigger.create({
+      trigger: card,
+      start: "top 82%",
+      onEnter: () => card.classList.add("in"),
+    });
+  });
+
+  /* 4e. Counters — fire when the stats card scrolls into view */
+  ScrollTrigger.create({
+    trigger: ".panel-card--dark",
+    start: "top 75%",
+    once: true,
+    onEnter: () => {
+      document.querySelectorAll(".stat-number").forEach((el) => {
+        const target = parseFloat(el.dataset.value);
+        const decimals = parseInt(el.dataset.decimals || "0");
+        gsap.fromTo(el, { textContent: 0 }, {
+          textContent: target, duration: 1.8, ease: "power1.out",
+          snap: { textContent: decimals === 0 ? 1 : 0.01 },
+        });
+      });
+    },
+  });
+
+  /* 4f. Marquee drift + visibility through the experience */
   document.querySelectorAll(".marquee-wrap").forEach((el) => {
     const speed = parseFloat(el.dataset.scrollSpeed) || -22;
     gsap.to(el.querySelector(".marquee-text"), {
-      xPercent: speed,
-      ease: "none",
-      scrollTrigger: { trigger: scrollContainer, start: "top top", end: "bottom bottom", scrub: true },
+      xPercent: speed, ease: "none",
+      scrollTrigger: { trigger: experience, start: "top top", end: "bottom bottom", scrub: true },
     });
     ScrollTrigger.create({
-      trigger: scrollContainer,
+      trigger: experience,
       start: "top top",
       end: "bottom bottom",
       scrub: true,
       onUpdate: (self) => {
         const p = self.progress;
-        // visible through the mid experience, fade at the ends
         let o = 0;
-        if (p > 0.12 && p < 0.85) o = 1;
-        else if (p >= 0.05 && p <= 0.12) o = (p - 0.05) / 0.07;
-        else if (p >= 0.85 && p <= 0.92) o = 1 - (p - 0.85) / 0.07;
+        if (p > 0.08 && p < 0.9) o = 1;
+        else if (p >= 0.02 && p <= 0.08) o = (p - 0.02) / 0.06;
+        else if (p >= 0.9 && p <= 0.96) o = 1 - (p - 0.9) / 0.06;
         el.style.opacity = o;
       },
     });
-  });
-}
-
-/* ----- Counters ----- */
-function initCounters() {
-  document.querySelectorAll(".stat-number").forEach((el) => {
-    const target = parseFloat(el.dataset.value);
-    const decimals = parseInt(el.dataset.decimals || "0");
-    gsap.fromTo(el, { textContent: 0 }, {
-      textContent: target,
-      duration: 2,
-      ease: "power1.out",
-      snap: { textContent: decimals === 0 ? 1 : 0.01 },
-      scrollTrigger: {
-        trigger: scrollContainer,
-        start: "top top",
-        end: "bottom bottom",
-        onUpdate: (self) => { /* gate by progress below */ },
-      },
-    });
-  });
-  // re-trigger counting when stats section enters its range
-  let counted = false;
-  ScrollTrigger.create({
-    trigger: scrollContainer,
-    start: "top top",
-    end: "bottom bottom",
-    scrub: true,
-    onUpdate: (self) => {
-      if (self.progress > 0.6 && self.progress < 0.8 && !counted) {
-        counted = true;
-        document.querySelectorAll(".stat-number").forEach((el) => {
-          const target = parseFloat(el.dataset.value);
-          gsap.fromTo(el, { textContent: 0 }, {
-            textContent: target, duration: 1.8, ease: "power1.out",
-            snap: { textContent: 1 },
-          });
-        });
-      } else if (self.progress < 0.55) {
-        counted = false;
-      }
-    },
   });
 }
 

@@ -6,6 +6,14 @@ SKILL (2).md
 __pycache__/
 *.pyc
 
+# dev / test tooling (not part of the site)
+node_modules/
+package.json
+package-lock.json
+shots/
+shot.js
+debug.js
+
 # OS / editor
 .DS_Store
 Thumbs.db

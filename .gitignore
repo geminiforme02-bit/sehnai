@@ -1,0 +1,12 @@
+# source assets (not needed by the deployed site)
+Cooker_releasing_gas_whistling_202606071459.mp4
+SKILL (2).md
+
+# python dev server
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
